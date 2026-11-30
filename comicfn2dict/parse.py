@@ -16,6 +16,7 @@ from comicfn2dict.regex import (
     BOOK_VOLUME_RE,
     BY_AUTHOR_RE,
     DASH_SEPARATOR_RE,
+    DAY_FIRST_DATE_RE,
     DOT_SEPARATOR_RE,
     HAS_SEPARATOR_RE,
     ISSUE_BEFORE_DASH_RE,
@@ -293,9 +294,15 @@ class ComicFilenameParser:
         # Discard second month of alpha month ranges.
         self._unparsed = self._unparsed.sub(ALPHA_MONTH_RANGE_RE, r"\1")
 
-        # Month first date
-        self._parse_items(MONTH_FIRST_DATE_RE)
+        # Day first date, before the month first pass takes "Feb 1977)" out of
+        # "(26 Feb 1977)" and leaves "(26" behind.
+        self._parse_items(DAY_FIRST_DATE_RE)
         self._alpha_month_to_numeric()
+
+        # Month first date
+        if "month" not in self.metadata:
+            self._parse_items(MONTH_FIRST_DATE_RE)
+            self._alpha_month_to_numeric()
 
         # Year first date
         if _DATE_KEYS - self.metadata.keys():
