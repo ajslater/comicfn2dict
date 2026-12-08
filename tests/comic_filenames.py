@@ -1477,6 +1477,42 @@ FNS.update(
             "month": "12",
             "ext": "cbz",
         },
+        # A day before a month name, in parentheses, is a date. The day isn't
+        # left behind as the issue.
+        "Starling Prog 0001 (26 Feb 1977).cbz": {
+            "series": "Starling Prog",
+            "issue": "0001",
+            "year": "1977",
+            "month": "02",
+            "day": "26",
+            "ext": "cbz",
+        },
+        "Starling 054 (31-Dec-2019) (Digital) (Zone-Empire).cbz": {
+            "series": "Starling",
+            "issue": "054",
+            "year": "2019",
+            "month": "12",
+            "day": "31",
+            "original_format": "Digital",
+            "scan_info": "Zone-Empire",
+            "ext": "cbz",
+        },
+        "Starling #054 (1 January, 2020).cbz": {
+            "series": "Starling",
+            "issue": "054",
+            "year": "2020",
+            "month": "01",
+            "day": "1",
+            "ext": "cbz",
+        },
+        # Out of parentheses, the number before the month stays the issue.
+        "Starling 12 Jan 2020.cbz": {
+            "series": "Starling",
+            "issue": "12",
+            "year": "2020",
+            "month": "01",
+            "ext": "cbz",
+        },
     }
 )
 

@@ -251,6 +251,9 @@ A date reads in these forms, with or without parentheses unless noted:
   parentheses, `Justice League 2011 1` is a series and an issue.
 - Month first, with an optional day: `MM-DD-YYYY` or `Mon DD, YYYY`, as in
   `02-24-2001` or `(January 2022)`.
+- Day first, with a month name, alone in parentheses: `(DD Mon YYYY)`, as in
+  `(26 Feb 1977)` or `(31-Dec-2019)`. Out of parentheses, `Starling 12 Jan 2020`
+  is issue `12` and a month first date.
 - A month name alone in parentheses, with an optional day: `(Mon)` or
   `(Mon-DD)`, as in `(Dec)` or `(Dec-31)`.
 
@@ -268,6 +271,7 @@ other number, such as `(13-31-2000)`, isn't a date. Of a month range such as
 | `Series Name #001 (2020-12).cbz`                                                                                         | `year: 2020`, `month: 12`                               |
 | `Series Name (2000-3).cbz`                                                                                               | `year: 2000`, `month: 3`                                |
 | `Series Name #001 (Dec-31).cbz`                                                                                          | `month: 12`, `day: 31`                                  |
+| `Starling Prog 0001 (26 Feb 1977).cbz`                                                                                   | `issue: 0001`, `year: 1977`, `month: 02`, `day: 26`     |
 | `Series (13-31-2000).cbz`                                                                                                | `remainders: ("(13-31-2000)",)`                         |
 | `Justice League 2011 1 (2011).cbz`                                                                                       | `series: Justice League 2011`, `issue: 1`, `year: 2011` |
 | `Series Name 2013.cbz`                                                                                                   | `series: Series Name`, `issue: 2013`                    |
