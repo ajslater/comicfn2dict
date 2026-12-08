@@ -182,6 +182,19 @@ _YEAR_MONTH_DATE_RE_EXP = _YEAR_RE_EXP + _DATE_DELIM + _MONTH_RE_EXP
 _MONTH_ONLY_DATE_RE_EXP = _MONTH_ALPHA_RE_EXP + r"(" + _DATE_DELIM + _DAY_RE_EXP + r")?"
 MONTH_ONLY_DATE_RE: Pattern = re_compile(_MONTH_ONLY_DATE_RE_EXP, parenthify=True)
 
+# A day before a month name, alone in parentheses: "(26 Feb 1977)" or
+# "(31-Dec-2019)". Out of parentheses, "Starling 12 Jan 2020" is issue 12 and a
+# month first date.
+_DAY_FIRST_DATE_RE_EXP = (
+    _DAY_RE_EXP
+    + _DATE_DELIM
+    + _MONTH_ALPHA_RE_EXP
+    + r"[,]?"
+    + _DATE_DELIM
+    + _YEAR_RE_EXP
+)
+DAY_FIRST_DATE_RE: Pattern = re_compile(_DAY_FIRST_DATE_RE_EXP, parenthify=True)
+
 MONTH_FIRST_DATE_RE: Pattern = re_compile(_MONTH_FIRST_DATE_RE_EXP)
 YEAR_FIRST_DATE_RE: Pattern = re_compile(_YEAR_FIRST_DATE_RE_EXP)
 YEAR_MONTH_DATE_RE: Pattern = re_compile(_YEAR_MONTH_DATE_RE_EXP, parenthify=True)

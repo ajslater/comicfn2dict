@@ -1,5 +1,13 @@
 # 📰 comicfn2dict News
 
+## v1.1.5
+
+### 🐛 Fixed
+
+- A day before a month name in parentheses reads as the date instead of the
+  issue, as in `Starling Prog 0001 (26 Feb 1977).cbz` or `(31-Dec-2019)`. Thanks
+  to @hanming5.
+
 ## v1.1.4
 
 ### ✨ Added
