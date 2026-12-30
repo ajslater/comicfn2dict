@@ -6,7 +6,7 @@
   "type": "object",
   "properties": {
     "series": {
-      "description": "The series name: the first run of free text. Underscores become spaces, dots between letters become spaces (`Z.O.O.` becomes `Z O O`), and a trailing credit of three or more words after `by` is dropped.",
+      "description": "The series name: the first run of free text. Underscores become spaces, dots between letters become spaces (`Z.O.O.` becomes `Z O O`), and a trailing credit of three or more words after `by` is dropped. A subtitle after a dash or colon that comes before the issue is part of the series, as in `Series - Subtitle #001`.",
       "type": "string",
       "minLength": 1
     },
@@ -46,7 +46,7 @@
       "pattern": "^(0?[1-9]|[12][0-9]|3[01])$"
     },
     "title": {
-      "description": "The issue title: free text after the series and an issue, volume, year or month, and before the original format and scan info. It is also read from the text after a lone spaced dash, as in `Series - Title`, from a single Title Case parenthesized group, or from `Book N`.",
+      "description": "The issue title: free text after the series and an issue, volume, year or month, and before the original format and scan info. It is also read from the text after a lone spaced dash or a colon when no issue follows it, as in `Series - Title`, from a single Title Case parenthesized group, or from `Book N`.",
       "type": "string",
       "minLength": 1
     },

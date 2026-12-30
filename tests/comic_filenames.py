@@ -251,8 +251,7 @@ FNS.update(
             "ext": "cbz",
         },
         "Drunkguy - The Man Without Fear - 01.cbz": {
-            "series": "Drunkguy",
-            "title": "The Man Without Fear",
+            "series": "Drunkguy - The Man Without Fear",
             "issue": "01",
             "ext": "cbz",
         },
@@ -297,12 +296,11 @@ FNS.update(
             "issue_count": "07",
         },
         # CT only separates this into a title if the '-' is attached to the previous word eg 'aquaman- Green Arrow'. @bpepple opened a ticket for this https://github.com/ajslater/comicfn2dict/issues/1 already
-        # 0.3.0: single " - " now promoted to series/title separator.
+        # A single " - " before the issue stays in the series.
         "Batman_-_Superman_#020_(2021).cbr": {
             "ext": "cbr",
             "issue": "020",
-            "series": "Batman",
-            "title": "Superman",
+            "series": "Batman - Superman",
             "year": "2021",
         },
         # Publishers like to re-print some of their annuals using this format for the year
@@ -386,12 +384,12 @@ FNS.update(
             "series": "Cory Doctorow's Futuristic Tales of the Here and Now",
             "year": "2007",
         },
-        # CT treats ':' the same as '-' but here the ':' is attached to 'Now' which CT sees as a title separation
+        # CT treats ':' the same as '-' but here the ':' is attached to 'Now' which CT sees as a title separation.
+        # Here a subtitle before the issue stays in the series.
         "Cory Doctorow's Futuristic Tales of the Here and Now: Anda's Game #001 (2007).cbz": {
             "ext": "cbz",
             "issue": "001",
-            "series": "Cory Doctorow's Futuristic Tales of the Here and Now",
-            "title": "Anda's Game",
+            "series": "Cory Doctorow's Futuristic Tales of the Here and Now: Anda's Game",
             "year": "2007",
         },
         # If a title ends in a year, it's not an issue (and is a year if no year)
@@ -528,13 +526,12 @@ FNS.update(
 FNS.update(
     {
         # Acronyms with dots: spaces between letters, trailing dot stripped.
-        # 0.3.0: single " - " also splits series and title.
+        # A single " - " before the issue stays in the series.
         "Z.O.O. - Wandering Heroes #001 (2022).cbz": {
             "ext": "cbz",
             "issue": "001",
             "year": "2022",
-            "series": "Z O O",
-            "title": "Wandering Heroes",
+            "series": "Z O O - Wandering Heroes",
         },
         # "vs." preserved instead of becoming "vs  "
         "Knights Vs. Wizards #001 (2012).cbz": {
@@ -543,13 +540,12 @@ FNS.update(
             "year": "2012",
             "series": "Knights Vs. Wizards",
         },
-        # Acronym mid-series with dash subtitle: 0.3.0 splits at " - ".
+        # Acronym mid-series with a dash subtitle before the issue.
         "Detective and the F.O.E. - Tales of the Storm #001 (2022).cbz": {
             "ext": "cbz",
             "issue": "001",
             "year": "2022",
-            "series": "Detective and the F O E",
-            "title": "Tales of the Storm",
+            "series": "Detective and the F O E - Tales of the Storm",
         },
         # Standalone publisher token IS the series; don't strip it. (Mirage is
         # in PUBLISHERS_AMBIGUOUS so the publisher detection still fires.)
@@ -575,14 +571,13 @@ FNS.update(
             "series": "Birthday Bash",
         },
         # Open-ended series-year notation "(2022-)" populates volume start.
-        # 0.3.0 also splits the single " - " into series + title.
+        # The single " - " before the issue stays in the series.
         "Cosmic Battles - Hermit (2022-) #001 (2023).cbz": {
             "ext": "cbz",
             "issue": "001",
             "volume": "2022",
             "year": "2023",
-            "series": "Cosmic Battles",
-            "title": "Hermit",
+            "series": "Cosmic Battles - Hermit",
         },
         # Ranged series years "(2020-2024)" use the start year as volume.
         "Some Series (2020-2024) #001 (2024).cbz": {
@@ -666,13 +661,12 @@ FNS.update(
             "year": "1999",
             "series": "451",
         },
-        # Apostrophes preserved; 0.3.0 also splits the single " - ".
+        # Apostrophes preserved; the " - " before the issue stays in the series.
         "Demon's Wrath - Crimson Five #002 (2022).cbz": {
             "ext": "cbz",
             "issue": "002",
             "year": "2022",
-            "series": "Demon's Wrath",
-            "title": "Crimson Five",
+            "series": "Demon's Wrath - Crimson Five",
         },
         # Page-count or duplicate marker after year stays as remainder.
         "Phantom #080 (2019) (1).cbz": {
@@ -695,22 +689,20 @@ FNS.update(
             "year": "2014",
             "series": "The Pure + The Fallen",
         },
-        # Unicode en-dash (U+2013) inside the title is preserved; the regular
-        # " - " (single occurrence) splits series and title in 0.3.0.
+        # Unicode en-dash (U+2013) is preserved and is no separator; the regular
+        # " - " before the issue stays in the series.
         "Twilight Crisis - Worlds Without a Hero League – Phantom #001 (2023).cbz": {  # noqa: RUF001
             "ext": "cbz",
             "issue": "001",
             "year": "2023",
-            "series": "Twilight Crisis",
-            "title": "Worlds Without a Hero League – Phantom",  # noqa: RUF001
+            "series": "Twilight Crisis - Worlds Without a Hero League – Phantom",  # noqa: RUF001
         },
-        # Ellipsis inside the title is preserved; 0.3.0 splits the single " - ".
+        # Ellipsis is preserved; the " - " before the issue stays in the series.
         "Cosmo Town - That Was Then… Special #001 (2022).cbz": {
             "ext": "cbz",
             "issue": "001",
             "year": "2022",
-            "series": "Cosmo Town",
-            "title": "That Was Then… Special",
+            "series": "Cosmo Town - That Was Then… Special",
         },
         # Symbol-substituted profanity in series.
         "The Lady Who F#&%ed Up Space #001 (2020).cbz": {
@@ -732,8 +724,7 @@ FNS.update(
         "S: T #001.cbz": {
             "ext": "cbz",
             "issue": "001",
-            "series": "S",
-            "title": "T",
+            "series": "S: T",
         },
         # A one-character run that isn't a letter or digit is a remainder.
         "Series Name #001 (2020) &.cbz": {
@@ -856,23 +847,20 @@ FNS.update(
             "year": "2021",
             "series": "Sea King - Bow Hunter - Deep Object",
         },
-        # Single " - " in a series with no other delimiters splits into
-        # series and title.
+        # Single " - " before the issue: the subtitle is part of the series.
         "Hidden Atlas - The Cartographer #001 (2024).cbz": {
             "ext": "cbz",
             "issue": "001",
             "year": "2024",
-            "series": "Hidden Atlas",
-            "title": "The Cartographer",
+            "series": "Hidden Atlas - The Cartographer",
         },
-        # "word- " (no space before the dash) is also recognised as a single
-        # title separator, matching ComicTagger's convention.
+        # "word- " (no space before the dash) is the same separator, so before
+        # the issue it stays in the series, as written.
         "Knight Hour- Repealed #001 (2009).cbz": {
             "ext": "cbz",
             "issue": "001",
             "year": "2009",
-            "series": "Knight Hour",
-            "title": "Repealed",
+            "series": "Knight Hour- Repealed",
         },
         # Mixed dash forms: a "word- " plus a separate " - " counts as TWO
         # separators, so the whole phrase stays in the series.
@@ -1147,9 +1135,8 @@ FNS.update(
         },
         # An issue that ends the name still wins over one before the dash.
         "Starling 92 - House of Tides 001 (2022).cbz": {
-            "series": "Starling 92",
+            "series": "Starling 92 - House of Tides",
             "issue": "001",
-            "title": "House of Tides",
             "year": "2022",
             "ext": "cbz",
         },
@@ -1198,19 +1185,18 @@ FNS.update(
             "scan_info": "Zone-Empire",
             "ext": "cbr",
         },
-        # With no number before the dash, the part number is still the issue.
+        # With no number before the dash, the part number is still the issue,
+        # and the text before it is the series.
         "Starling - The Long Night Part 2 (2020).cbz": {
-            "series": "Starling",
+            "series": "Starling - The Long Night Part",
             "issue": "2",
-            "title": "The Long Night Part",
             "year": "2020",
             "ext": "cbz",
         },
         # "Chapter" is not a part word, so the number that ends the name wins.
         "Starling 03 - Chapter 12.cbz": {
-            "series": "Starling 03",
+            "series": "Starling 03 - Chapter",
             "issue": "12",
-            "title": "Chapter",
             "ext": "cbz",
         },
     }
@@ -1456,11 +1442,10 @@ FNS.update(
             "title": "Zone",
             "scan_info": "Zone-Empire",
         },
-        # A title before the volume, issue and date, however the month is
-        # written.
+        # A subtitle before the volume, issue and date stays in the series,
+        # however the month is written.
         "Starling - Zone v2 #003 (2020-12-31).cbz": {
-            "series": "Starling",
-            "title": "Zone",
+            "series": "Starling - Zone",
             "volume": "2",
             "issue": "003",
             "year": "2020",
@@ -1469,8 +1454,7 @@ FNS.update(
             "ext": "cbz",
         },
         "Starling - Zone v2 #003 (Dec 2020).cbz": {
-            "series": "Starling",
-            "title": "Zone",
+            "series": "Starling - Zone",
             "volume": "2",
             "issue": "003",
             "year": "2020",
@@ -1631,6 +1615,127 @@ FNS.update(
             "series": "Starling 2099",
             "issue": "404",
             "year": "1987",
+            "ext": "cbz",
+        },
+    }
+)
+
+# A subtitle before the issue is part of the series. Fictional names.
+FNS.update(
+    {
+        "Starling - Zone #002 (2027).cbz": {
+            "series": "Starling - Zone",
+            "issue": "002",
+            "year": "2027",
+            "ext": "cbz",
+        },
+        "Starling: Zone #002 (2027).cbz": {
+            "series": "Starling: Zone",
+            "issue": "002",
+            "year": "2027",
+            "ext": "cbz",
+        },
+        "Starling - Zone 002 (2027).cbz": {
+            "series": "Starling - Zone",
+            "issue": "002",
+            "year": "2027",
+            "ext": "cbz",
+        },
+        # However the colon is spaced, it is written back as ": ".
+        "Starling_:_Zone_#002.cbz": {
+            "series": "Starling: Zone",
+            "issue": "002",
+            "ext": "cbz",
+        },
+        # Only the first colon ever split, so later ones stay too.
+        "Starling: Zone: Deep #002.cbz": {
+            "series": "Starling: Zone: Deep",
+            "issue": "002",
+            "ext": "cbz",
+        },
+        # A subtitle after the issue is still the title.
+        "Starling #002 - Zone (2027).cbz": {
+            "series": "Starling",
+            "issue": "002",
+            "title": "Zone",
+            "year": "2027",
+            "ext": "cbz",
+        },
+        # The title slot is free for the text after the issue.
+        "Starling: Zone #002 - The Long Night (2027).cbz": {
+            "series": "Starling: Zone",
+            "issue": "002",
+            "title": "The Long Night",
+            "year": "2027",
+            "ext": "cbz",
+        },
+        "Starling: Zone #002 (Long Night).cbz": {
+            "series": "Starling: Zone",
+            "issue": "002",
+            "title": "Long Night",
+            "ext": "cbz",
+        },
+        # With no issue, the subtitle is the title, as before.
+        "Starling - Zone (2027).cbz": {
+            "series": "Starling",
+            "title": "Zone",
+            "year": "2027",
+            "ext": "cbz",
+        },
+        "Starling: Zone (2027).cbz": {
+            "series": "Starling",
+            "title": "Zone",
+            "year": "2027",
+            "ext": "cbz",
+        },
+        # A volume alone doesn't count as the issue here.
+        "Starling - Zone v2 (2027).cbz": {
+            "series": "Starling",
+            "volume": "2",
+            "issue": "2",
+            "title": "Zone",
+            "year": "2027",
+            "ext": "cbz",
+        },
+        # A format word before the issue is still the format.
+        "Starling - Annual #002 (2027).cbz": {
+            "series": "Starling",
+            "issue": "002",
+            "year": "2027",
+            "original_format": "Annual",
+            "ext": "cbz",
+        },
+        "Starling: Annual #002 (2027).cbz": {
+            "series": "Starling",
+            "issue": "002",
+            "year": "2027",
+            "original_format": "Annual",
+            "ext": "cbz",
+        },
+        # A format word after the issue is the format, or a remainder when the
+        # name already has one. It is never the title.
+        "Starling: Zone #002 (2027) HC.cbz": {
+            "series": "Starling: Zone",
+            "issue": "002",
+            "year": "2027",
+            "original_format": "HC",
+            "ext": "cbz",
+        },
+        "Starling #002 (2027) GN (Graphic Novel).cbz": {
+            "series": "Starling",
+            "issue": "002",
+            "year": "2027",
+            "original_format": "Graphic Novel",
+            "remainders": ("GN",),
+            "ext": "cbz",
+        },
+        "Starling: Zone #002 (2027) GN (Digital) (Empire).cbz": {
+            "series": "Starling: Zone",
+            "issue": "002",
+            "year": "2027",
+            "original_format": "Digital",
+            "scan_info": "Empire",
+            "remainders": ("GN",),
             "ext": "cbz",
         },
     }
