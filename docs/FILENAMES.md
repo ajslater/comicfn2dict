@@ -168,7 +168,8 @@ and runs of spaces collapse to one. `[` and `]` read as `(` and `)`, except in
 the remainders group that `dict2comicfn()` writes (see
 [Remainders](#remainders)), and `__text__` reads as `(text)`. The first `:`
 outside a parenthesized or bracketed group splits the name into separate runs of
-text, so `(Digital: Empire)` stays one group.
+text, so `(Digital: Empire)` stays one group. A subtitle after it may still be
+part of the series (see [Series and title](#series-and-title)).
 
 A name with no space and no `_` uses `.` as its separator, so each `.` reads as
 a space. A decimal number stays whole: one dot between two numbers, the second
@@ -177,15 +178,15 @@ separators. A suffix issue such as `019.HU` can't be told from two words, so in
 such a name it isn't read as an issue. A name that has a space or `_` keeps its
 dots.
 
-| Filename                                                                            | Reads                                                                                |
-| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `Batman_-_Superman_#020_(2021).cbr`                                                 | `series: Batman`, `title: Superman`, `ext: cbr`                                      |
-| `Monster_Island_v1_#2__repaired__c2c.cbz`                                           | `series: Monster Island`, `remainders: ("(repaired)",)`                              |
-| `Cory Doctorow's Futuristic Tales of the Here and Now: Anda's Game #001 (2007).cbz` | `series: Cory Doctorow's Futuristic Tales of the Here and Now`, `title: Anda's Game` |
-| `Series Name.`                                                                      | `series: Series Name.`                                                               |
-| `Starling.Tales.054.-.The.Long.Night.(2018).(Digital).(Zone-Empire).cbz`            | `series: Starling Tales`, `issue: 054`, `title: The Long Night`                      |
-| `Starling.500.1.(2018).cbz`                                                         | `series: Starling`, `issue: 500.1`                                                   |
-| `Starling.Tales.054 (2018).cbz`                                                     | `series: Starling Tales.054`                                                         |
+| Filename                                                                            | Reads                                                                       |
+| ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `Batman_-_Superman_#020_(2021).cbr`                                                 | `series: Batman - Superman`, `ext: cbr`                                     |
+| `Monster_Island_v1_#2__repaired__c2c.cbz`                                           | `series: Monster Island`, `remainders: ("(repaired)",)`                     |
+| `Cory Doctorow's Futuristic Tales of the Here and Now: Anda's Game #001 (2007).cbz` | `series: Cory Doctorow's Futuristic Tales of the Here and Now: Anda's Game` |
+| `Series Name.`                                                                      | `series: Series Name.`                                                      |
+| `Starling.Tales.054.-.The.Long.Night.(2018).(Digital).(Zone-Empire).cbz`            | `series: Starling Tales`, `issue: 054`, `title: The Long Night`             |
+| `Starling.500.1.(2018).cbz`                                                         | `series: Starling`, `issue: 500.1`                                          |
+| `Starling.Tales.054 (2018).cbz`                                                     | `series: Starling Tales.054`                                                |
 
 ### Issue
 
@@ -304,15 +305,22 @@ info when there is no other.
 The series is the first run of text left after the other passes, even one letter
 or digit long. The title is the next run, when it comes before the original
 format and scan info. A run of one character that is not a letter or digit is a
-remainder. When only one run is left, a single dash followed by a space splits
-it into series and title. Two or more such dashes stay in the series. When the
-issue is read from before a dash, that dash is the split: the text before the
-issue is the series, earlier dashes included, and the text after it is the
-title. A lone parenthesized group in Title Case is a title, unless it's a known
-format or publisher or it comes after the original format or scan info. A
-lowercase one is a remainder. So a lone scan info group with no format before
-it, such as `(Empire)` in `Series #001 (2020) (Empire)`, reads as a title:
-nothing in the name tells a scanner from a subtitle such as the one in
+remainder.
+
+The first colon marks a subtitle, and so does a single dash followed by a space
+when only one run is left. A subtitle that comes before the issue is part of the
+series, with a dash kept as written and a colon written `: `. After the issue,
+or with no issue, the subtitle is the title. A volume alone does not count as
+the issue. A format word before the issue, such as `Annual`, is the original
+format instead. Two or more such dashes stay in the series. When the issue is
+read from before a dash, that dash is the split: the text before the issue is
+the series, earlier dashes included, and the text after it is the title.
+
+A lone parenthesized group in Title Case is a title, unless it's a known format
+or publisher or it comes after the original format or scan info. A lowercase one
+is a remainder. So a lone scan info group with no format before it, such as
+`(Empire)` in `Series #001 (2020) (Empire)`, reads as a title: nothing in the
+name tells a scanner from a subtitle such as the one in
 `Free Comic Book Day 2015 (Avengers)`.
 
 `dict2comicfn()` writes one space between the series and the title, so a title
@@ -327,18 +335,22 @@ trailing credit of three or more words after `by` is dropped from the series.
 | -------------------------------------------------------- | ------------------------------------------------------- |
 | `Long Series Name 001 (2000) Title (TPB) (Releaser).cbz` | `series: Long Series Name`, `title: Title`              |
 | `Empire #001 Long Night (2020) (Digital) (Empire).cbz`   | `series: Empire`, `title: Long Night`                   |
-| `Starling - Zone v2 #003 (2020-12-31).cbz`               | `series: Starling`, `title: Zone`                       |
+| `Starling - Zone v2 #003 (2020-12-31).cbz`               | `series: Starling - Zone`                               |
+| `Starling: Zone #002 (2027).cbz`                         | `series: Starling: Zone`                                |
+| `Starling #002 - Zone (2027).cbz`                        | `series: Starling`, `title: Zone`                       |
+| `Starling - Zone (2027).cbz`                             | `series: Starling`, `title: Zone`                       |
+| `Starling - Annual #002 (2027).cbz`                      | `series: Starling`, `original_format: Annual`           |
 | `Bardude - The Last Thing I Remember.cbz`                | `series: Bardude`, `title: The Last Thing I Remember`   |
-| `Knight Hour- Repealed #001 (2009).cbz`                  | `series: Knight Hour`, `title: Repealed`                |
+| `Knight Hour- Repealed #001 (2009).cbz`                  | `series: Knight Hour- Repealed`                         |
 | `Sea King - Bow Hunter - Deep Object #001 (2021).cbr`    | `series: Sea King - Bow Hunter - Deep Object`           |
 | `Sky Pirates - Captain Vale 001 - Part One (2017).cbz`   | `series: Sky Pirates - Captain Vale`, `title: Part One` |
 | `Festival Showcase 2001 (Hidden Realm) #001 (2001).cbz`  | `series: Festival Showcase 2001`, `title: Hidden Realm` |
 | `Free Comic Book Day - Avengers.Hulk (2021).cbz`         | `series: Free Comic Book Day`, `title: Avengers Hulk`   |
 | `Free Comic Book Day 2015 (Avengers).cbz`                | `series: Free Comic Book Day`, `title: Avengers`        |
-| `Z.O.O. - Wandering Heroes #001 (2022).cbz`              | `series: Z O O`, `title: Wandering Heroes`              |
+| `Z.O.O. - Wandering Heroes #001 (2022).cbz`              | `series: Z O O - Wandering Heroes`                      |
 | `Avengers By Brian Michael Bendis volume 03 (2013).cbz`  | `series: Avengers`                                      |
 | `Watchman By Moonlight #001 (2023).cbz`                  | `series: Watchman By Moonlight`                         |
-| `S: T #001.cbz`                                          | `series: S`, `title: T`                                 |
+| `S: T #001.cbz`                                          | `series: S: T`                                          |
 
 ### Publisher
 

@@ -38,6 +38,7 @@ from comicbox.box import (  # noqa: E402  # pyright: ignore[reportMissingImports
 )
 
 from comicfn2dict import comicfn2dict  # noqa: E402
+from comicfn2dict.regex import DASH_SEPARATOR_RE  # noqa: E402
 
 _COMIC_SUFFIXES = frozenset({".cbz", ".cbr", ".cbt"})
 _DEFAULT_DIRS = (
@@ -111,21 +112,22 @@ def _parser_output(filename: str) -> dict[str, str]:
 
 
 def _is_colon_split_equivalent(truth: dict[str, str], parsed: dict[str, str]) -> bool:
-    """True when parser series+title matches a colon-joined comicbox series."""
+    """True when the parser's series, or series+title, is a colon-joined series."""
     truth_series = truth.get("series", "")
     parsed_series = parsed.get("series", "")
     parsed_title = parsed.get("title", "")
-    return (
-        ":" in truth_series
-        and bool(parsed_series)
-        and bool(parsed_title)
-        and truth_series == f"{parsed_series}: {parsed_title}"
-    )
+    if ":" not in truth_series or not parsed_series:
+        return False
+    if parsed_title:
+        return truth_series == f"{parsed_series}: {parsed_title}"
+    # A dash before the issue stays in the series as written: "X - Y", "X- Y".
+    return truth_series == DASH_SEPARATOR_RE.sub(": ", parsed_series, count=1)
 
 
 def _diff(truth: dict[str, str], parsed: dict[str, str]) -> dict[str, tuple[str, str]]:
-    # Treat a parser series/title split as equivalent to comicbox's colon-
-    # joined "X: Y" series, so the field-by-field comparison doesn't flag it.
+    # Treat a parser series/title split or a dashed series as equivalent to
+    # comicbox's colon-joined "X: Y" series, so the field-by-field comparison
+    # doesn't flag it.
     if _is_colon_split_equivalent(truth, parsed):
         ignore = {"series", "title"}
         truth = {k: v for k, v in truth.items() if k not in ignore}

@@ -1,5 +1,28 @@
 # 📰 comicfn2dict News
 
+## v1.2.0
+
+### ♻️ Changed
+
+- A subtitle after a dash or colon that comes before the issue is part of the
+  series instead of the title: `Starling - Zone #002 (2027).cbz` reads as series
+  `Starling - Zone` and `Starling: Zone #002 (2027).cbz` as series
+  `Starling: Zone`. A subtitle after the issue, or in a name with no issue, is
+  still the title, and a format word before the issue is still the format. This
+  reverses, for names with an issue, the dash split that v0.3.0 introduced. It
+  also replaces the v1.1.4 entry for `Starling - Zone v2 #003 (2020-12-31).cbz`,
+  which now reads as series `Starling - Zone` with no title.
+
+### 🐛 Fixed
+
+- Text after the issue is the title when a colon subtitle comes before the
+  issue, where it used to be a remainder:
+  `Starling: Zone #002 - The Long Night (2027).cbz` reads as title
+  `The Long Night`.
+- A format word after the issue is a remainder instead of the title when the
+  name already has a format, as in
+  `Starling #002 (2027) GN (Graphic Novel).cbz`.
+
 ## v1.1.5
 
 ### 🐛 Fixed

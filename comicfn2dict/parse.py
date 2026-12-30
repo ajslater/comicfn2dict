@@ -493,10 +493,11 @@ class ComicFilenameParser:
             if not self._is_before_format_and_scan_info(index):
                 return token.text
 
-            # Parse titles that are really formats as formats.
-            if "original_format" not in self.metadata and (
-                match := ORIGINAL_FORMAT_NAKED_RE.fullmatch(value)
-            ):
+            # Parse titles that are really formats as formats. With a format
+            # already read, a second one is a remainder.
+            if match := ORIGINAL_FORMAT_NAKED_RE.fullmatch(value):
+                if "original_format" in self.metadata:
+                    return token.text
                 self.metadata["original_format"] = match.group()
                 self._path_indexes["original_format"] = index
                 return ""
@@ -517,24 +518,56 @@ class ComicFilenameParser:
             self._path_indexes[key] = index
         return ""
 
+    def _is_series_subtitle(self, subtitle: TrackedText) -> bool:
+        """
+        Whether the text after a dash or colon is part of the series name.
+
+        It is when it comes before the issue, as in "Starling - Zone #003": an
+        issue's own title follows its number. A format word is still read as
+        the format, as in "Starling - Annual #001".
+        """
+        return subtitle.origin(0) < self.path_index(
+            "issue"
+        ) and not ORIGINAL_FORMAT_NAKED_RE.fullmatch(subtitle.text.strip())
+
+    def _is_colon_between(self, first: TrackedText, second: TrackedText) -> bool:
+        """Whether only a colon separates two runs of text in the name."""
+        gap = self.path[first.origin(len(first.text)) : second.origin(0)]
+        return gap.strip(" _") == ":"
+
+    def _place_subtitle(self, tokens: list[TrackedText]) -> list[TrackedText]:
+        """
+        Put a subtitle after a dash or colon in the series or in its own token.
+
+        A colon always splits two tokens, and a subtitle before the issue is
+        joined back to the series. A single dash separator in the only
+        remaining token splits it into series and title, unless the subtitle
+        comes before the issue. That catches the common convention where the
+        canonical ":" is replaced with " - " (or "word- ") because filesystems
+        disallow ":". It is restricted to the single-token case so multi-dash
+        co-headlining like "Aquaman - Green Arrow - Deep Target" stays in the
+        series and so a later token already destined for the title isn't
+        displaced.
+        """
+        if len(tokens) > 1:
+            if self._is_colon_between(
+                tokens[0], tokens[1]
+            ) and self._is_series_subtitle(tokens[1]):
+                return [TrackedText.join(": ", tokens[:2]), *tokens[2:]]
+            return tokens
+        matches = list(DASH_SEPARATOR_RE.finditer(tokens[0].text))
+        if "title" in self.metadata or len(matches) != 1:
+            return tokens
+        dash = matches[0]
+        parts = [tokens[0][: dash.start()], tokens[0][dash.end() :]]
+        return tokens if self._is_series_subtitle(parts[1]) else parts
+
     def _parse_series_and_title(self) -> None:
         """Assign series and title."""
         if not self._unparsed_path:
             return
 
-        tokens = self._unparsed.split(TOKEN_DELIMITER)
-        # Promote a single dash separator in the only remaining token to a
-        # series/title boundary. Catches the common convention where the
-        # canonical ":" is replaced with " - " (or "word- ") because
-        # filesystems disallow ":". Restricted to the single-token case so
-        # multi-dash co-headlining like "Aquaman - Green Arrow - Deep Target"
-        # stays in the series and so a later token already destined for the
-        # title isn't displaced.
-        if "title" not in self.metadata and len(tokens) == 1:
-            matches = list(DASH_SEPARATOR_RE.finditer(tokens[0].text))
-            if len(matches) == 1:
-                dash = matches[0]
-                tokens = [tokens[0][: dash.start()], tokens[0][dash.end() :]]
+        tokens = self._place_subtitle(self._unparsed.split(TOKEN_DELIMITER))
 
         remaining_key_index = 0
         unused_tokens = []
