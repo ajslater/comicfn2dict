@@ -10,7 +10,9 @@ that is missing or empty._
 - <a id="properties/series"></a>**`series`** _(string)_: The series name: the
   first run of free text. Underscores become spaces, dots between letters become
   spaces (`Z.O.O.` becomes `Z O O`), and a trailing credit of three or more
-  words after `by` is dropped. Length must be at least 1.
+  words after `by` is dropped. A subtitle after a dash or colon that comes
+  before the issue is part of the series, as in `Series - Subtitle #001`. Length
+  must be at least 1.
 - <a id="properties/volume"></a>**`volume`** _(string)_: The volume number, from
   `v1`, `Vol. 1`, `Volume 1`, `1 (of 3)` or `Book One`, which becomes `1`. When
   a filename holds two parenthesized years, the first is the volume. Must match
@@ -52,8 +54,9 @@ that is missing or empty._
 - <a id="properties/title"></a>**`title`** _(string)_: The issue title: free
   text after the series and an issue, volume, year or month, and before the
   original format and scan info. It is also read from the text after a lone
-  spaced dash, as in `Series - Title`, from a single Title Case parenthesized
-  group, or from `Book N`. Length must be at least 1.
+  spaced dash or a colon when no issue follows it, as in `Series - Title`, from
+  a single Title Case parenthesized group, or from `Book N`. Length must be at
+  least 1.
 - <a id="properties/publisher"></a>**`publisher`** _(string)_: A publisher that
   comicfn2dict knows by name, as written in the filename: `DC`, `Marvel`,
   `Image`. Length must be at least 1.
